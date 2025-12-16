@@ -1,0 +1,124 @@
+{
+  "project_name": "TC Sentinel",
+  "design_philosophy": {
+    "theme_name": "The Obsidian Control Room",
+    "core_concept": "A high-stakes tactical interface for real estate command. Dark, precise, and electric. It feels like a Bloomberg terminal met a luxury architectural portfolio.",
+    "emotional_tone": "Authoritative, Predictive, Premium, Alert",
+    "visual_style": "Dark Mode Only. High Contrast. Neon Signals on Matte Surfaces."
+  },
+  "typography": {
+    "font_family": {
+      "heading": ["Montserrat", "sans-serif"],
+      "body": ["Lato", "sans-serif"],
+      "mono": ["Inconsolata", "monospace"]
+    },
+    "weights": {
+      "heading": "700 (Bold) or 900 (Black)",
+      "body": "400 (Regular)",
+      "accent": "600 (SemiBold)"
+    },
+    "usage_rules": [
+      "Headings (Montserrat) must be TIGHT (tracking-tight).",
+      "Body text (Lato) must have relaxed line-height (leading-relaxed).",
+      "Data points, IDs, and timestamps must use Inconsolata.",
+      "Never use Inter for headings."
+    ]
+  },
+  "colors": {
+    "palette": {
+      "background": "#0D0D0D",
+      "surface": "#1A1A1A",
+      "surface_highlight": "#2A2A2A",
+      "primary": "#00FF44",
+      "secondary": "#F2C84B",
+      "text_primary": "#FFFFFF",
+      "text_secondary": "#A1A1AA",
+      "border": "#2A2A2A",
+      "error": "#EF4444",
+      "success": "#00FF44"
+    },
+    "tailwind_config_extension": {
+      "colors": {
+        "graphite": "#0D0D0D",
+        "execution": "#2A2A2A",
+        "ingenuity": "#00FF44",
+        "legacy": "#F2C84B",
+        "obsidian": "#050505"
+      }
+    },
+    "usage_rules": [
+      "Backgrounds are Graphite Black (#0D0D0D).",
+      "Cards and Panels are Execution Gray (#2A2A2A) or slightly darker (#1A1A1A).",
+      "Primary Actions (CTAs) use Ingenuity Green (#00FF44) with Black text.",
+      "Warnings and Premium features use Legacy Gold (#F2C84B).",
+      "Borders are subtle (1px solid #2A2A2A).",
+      "NEVER use gradients for backgrounds. Use solid matte colors."
+    ]
+  },
+  "layout": {
+    "grid_system": {
+      "dashboard": "Bento Grid (Control Room Mode). Dense, data-heavy, no wasted space.",
+      "marketing": "Tetris Grid. Asymmetrical, large typography, negative space."
+    },
+    "spacing": {
+      "scale": "Generous. Use p-6 or p-8 for card internals. gap-6 for grids.",
+      "rule": "Containers with borders must have internal padding to prevent text collision."
+    },
+    "radius": {
+      "cards": "rounded-lg (8px)",
+      "buttons": "rounded (4px)",
+      "inputs": "rounded (4px)"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-ingenuity text-black hover:bg-ingenuity/90 font-bold uppercase tracking-wide rounded shadow-[0_0_15px_rgba(0,255,68,0.3)]",
+      "secondary": "border border-execution bg-transparent text-white hover:bg-execution hover:text-ingenuity rounded",
+      "ghost": "text-gray-400 hover:text-white hover:bg-white/5"
+    },
+    "cards": {
+      "style": "bg-surface border border-border shadow-none hover:border-ingenuity/50 transition-colors duration-300",
+      "content": "p-6 flex flex-col h-full"
+    },
+    "inputs": {
+      "style": "bg-black/50 border-border focus:border-ingenuity focus:ring-1 focus:ring-ingenuity text-white placeholder:text-gray-600 font-mono"
+    },
+    "navigation": {
+      "sidebar": "bg-obsidian border-r border-border w-64 fixed h-full",
+      "header": "bg-graphite/80 backdrop-blur-md border-b border-border sticky top-0 z-50"
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": "Use 'Dark Crystal' effect: bg-black/60 backdrop-blur-xl border border-white/10.",
+    "borders": "Active elements get a 'Tracing Beam' effect or a glow.",
+    "shadows": "Use colored shadows for neon effects: shadow-[0_4px_20px_rgba(0,255,68,0.15)].",
+    "textures": "Subtle noise overlay on the main background to prevent banding."
+  },
+  "motion": {
+    "transitions": "transition-all duration-200 ease-out",
+    "micro_interactions": "Buttons scale down slightly on click (active:scale-95). Links underline expands from center.",
+    "loading": "Scanning line animation (green line moving down a container)."
+  },
+  "image_urls": {
+    "hero_background": "https://images.unsplash.com/photo-1758799073949-0547a39c12f6",
+    "agent_profile": "https://images.unsplash.com/photo-1738750908048-14200459c3c9",
+    "office_interior": "https://images.unsplash.com/photo-1631058966876-46372856c06d",
+    "login_bg": "https://images.unsplash.com/photo-1761227762962-8e3f7e6c4855"
+  },
+  "instructions_to_main_agent": [
+    "1. INSTALL FONTS: Add Montserrat, Lato, and Inconsolata via Google Fonts in index.html or CSS.",
+    "2. CONFIGURE TAILWIND: Update tailwind.config.js with the custom colors (graphite, execution, ingenuity, legacy).",
+    "3. OVERRIDE SHADCN: Modify the base CSS variables in index.css to match the Obsidian palette. The --background should be 0 0% 5% (approx for #0D0D0D).",
+    "4. BUILD LAYOUTS: Use the 'Control Room' grid for the dashboard. Don't make it look like a blog.",
+    "5. USE RECHARTS: For the Analytics and Risk Radar. Style them with the custom palette (Green lines, Gold warnings).",
+    "6. AUTH PAGES: Split screen. Left side: Login form (Graphite). Right side: Image (Luxury Architecture) with a green overlay.",
+    "7. DATA-TESTID: Add data-testid to every interactive element."
+  ],
+  "universal_guidelines": [
+    "Avoid gradients on backgrounds. Use solid colors.",
+    "Use 2-3x more spacing than typical designs.",
+    "Every interaction needs a micro-animation.",
+    "Never use generic AI emojis.",
+    "Use 'sonner' for toasts."
+  ]
+}
