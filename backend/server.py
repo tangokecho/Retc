@@ -220,15 +220,33 @@ async def get_current_user(
         raise HTTPException(status_code=401, detail="User not found")
     return user
 
+def parse_datetime_with_tz(date_str: str) -> datetime:
+    """Parse datetime string and ensure it has UTC timezone"""
+    if not date_str:
+        return datetime.now(timezone.utc)
+    try:
+        # Handle various formats
+        date_str = date_str.replace("Z", "+00:00")
+        dt = datetime.fromisoformat(date_str)
+        # If naive, assume UTC
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt
+    except (ValueError, TypeError):
+        return datetime.now(timezone.utc)
+
 def calculate_health_score(transaction: dict, deadlines: list, documents: list) -> int:
     score = 100
     
     # Reduce score for overdue deadlines
     now = datetime.now(timezone.utc)
     for deadline in deadlines:
-        due_date = datetime.fromisoformat(deadline.get("due_date", "").replace("Z", "+00:00"))
-        if deadline.get("status") != "completed" and due_date < now:
-            score -= 15
+        try:
+            due_date = parse_datetime_with_tz(deadline.get("due_date", ""))
+            if deadline.get("status") != "completed" and due_date < now:
+                score -= 15
+        except Exception:
+            pass
     
     # Reduce score for documents with issues
     for doc in documents:
