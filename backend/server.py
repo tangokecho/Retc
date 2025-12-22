@@ -463,7 +463,7 @@ async def create_transaction(tx_data: TransactionCreate, current_user: dict = De
     await db.transactions.insert_one(tx_doc)
     
     # Create default deadlines
-    closing_date = datetime.fromisoformat(tx_data.closing_date.replace("Z", "+00:00"))
+    closing_date = parse_datetime_with_tz(tx_data.closing_date)
     default_deadlines = [
         {"title": "Inspection Deadline", "days_before": 14, "priority": "high"},
         {"title": "Appraisal Deadline", "days_before": 21, "priority": "high"},
