@@ -695,33 +695,36 @@ async def scan_risks(current_user: dict = Depends(get_current_user)):
         
         # Check for approaching deadlines
         for dl in deadlines:
-            due_date = datetime.fromisoformat(dl["due_date"].replace("Z", "+00:00"))
-            days_until = (due_date - now).days
-            
-            if days_until < 0:
-                alert = {
-                    "alert_id": f"alert_{uuid.uuid4().hex[:12]}",
-                    "transaction_id": tx_id,
-                    "alert_type": "deadline_overdue",
-                    "severity": "critical",
-                    "message": f"Deadline '{dl['title']}' is {abs(days_until)} days overdue",
-                    "recommendation": "Immediately contact all parties and reschedule",
-                    "created_at": now.isoformat(),
-                    "resolved": False
-                }
-                new_alerts.append(alert)
-            elif days_until <= 2:
-                alert = {
-                    "alert_id": f"alert_{uuid.uuid4().hex[:12]}",
-                    "transaction_id": tx_id,
-                    "alert_type": "deadline_approaching",
-                    "severity": "high",
-                    "message": f"Deadline '{dl['title']}' is in {days_until} days",
-                    "recommendation": "Send reminder to all stakeholders",
-                    "created_at": now.isoformat(),
-                    "resolved": False
-                }
-                new_alerts.append(alert)
+            try:
+                due_date = parse_datetime_with_tz(dl.get("due_date", ""))
+                days_until = (due_date - now).days
+                
+                if days_until < 0:
+                    alert = {
+                        "alert_id": f"alert_{uuid.uuid4().hex[:12]}",
+                        "transaction_id": tx_id,
+                        "alert_type": "deadline_overdue",
+                        "severity": "critical",
+                        "message": f"Deadline '{dl['title']}' is {abs(days_until)} days overdue",
+                        "recommendation": "Immediately contact all parties and reschedule",
+                        "created_at": now.isoformat(),
+                        "resolved": False
+                    }
+                    new_alerts.append(alert)
+                elif days_until <= 2:
+                    alert = {
+                        "alert_id": f"alert_{uuid.uuid4().hex[:12]}",
+                        "transaction_id": tx_id,
+                        "alert_type": "deadline_approaching",
+                        "severity": "high",
+                        "message": f"Deadline '{dl['title']}' is in {days_until} days",
+                        "recommendation": "Send reminder to all stakeholders",
+                        "created_at": now.isoformat(),
+                        "resolved": False
+                    }
+                    new_alerts.append(alert)
+            except Exception:
+                pass
         
         # Check for document issues
         for doc in documents:
