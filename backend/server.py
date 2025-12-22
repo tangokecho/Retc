@@ -779,11 +779,14 @@ async def get_analytics_overview(current_user: dict = Depends(get_current_user))
     upcoming_deadlines = 0
     for dl in deadlines:
         if dl.get("status") == "pending":
-            due_date = datetime.fromisoformat(dl["due_date"].replace("Z", "+00:00"))
-            if due_date < now:
-                overdue_deadlines += 1
-            elif (due_date - now).days <= 7:
-                upcoming_deadlines += 1
+            try:
+                due_date = parse_datetime_with_tz(dl.get("due_date", ""))
+                if due_date < now:
+                    overdue_deadlines += 1
+                elif (due_date - now).days <= 7:
+                    upcoming_deadlines += 1
+            except Exception:
+                pass
     
     # Document stats
     pending_docs = len([d for d in documents if d.get("status") == "pending_review"])
